@@ -22,7 +22,14 @@ const services: { key: RouteKey; label: string }[] = [
   { key: 'notary', label: ui.navItems.notary! },
   { key: 'pricing', label: ui.navItems.pricing! },
 ];
-const company: RouteKey[] = ['about', 'area', 'compliance'];
+const company: RouteKey[] = ['about', 'area', 'compliance', 'corporate'];
+const locations: { key: RouteKey; label: string }[] = [
+  { key: 'marshall', label: 'Marshall, TX' },
+  { key: 'longview', label: 'Longview, TX' },
+  { key: 'hallsville', label: 'Hallsville, TX' },
+  { key: 'kilgore', label: 'Kilgore, TX' },
+  { key: 'carthage', label: 'Carthage, TX' },
+];
 const fmt = (hhmm: string) => {
   const [h, m] = hhmm.split(':').map(Number);
   const period = h >= 12 ? 'PM' : 'AM';
@@ -80,6 +87,12 @@ const social = Object.entries(SITE.social).filter(([, v]) => hasValue(v));
       </p>
     </div>
   </div>
+  <div class="container footer__locations">
+    <span class="footer__loc-label">{lang === 'es' ? 'Ubicaciones en el Este de Texas:' : 'East Texas Locations:'}</span>
+    <ul class="footer__loc-list">
+      {locations.map((loc) => <li><a href={path(loc.key, lang)}>{loc.label}</a></li>)}
+    </ul>
+  </div>
   <div class="container footer__bottom">
     <p class="footer__disclaimer">{ui.footer.disclaimer}</p>
     <p>© {year} {SITE.name}. {ui.footer.rights}</p>
@@ -126,6 +139,10 @@ const social = Object.entries(SITE.social).filter(([, v]) => hasValue(v));
   .footer__hours { margin-top: 1rem; line-height: 1.7; }
   .footer__247 { color: #fbcfe8; }
   .footer__social { list-style: none; padding: 0; display: flex; gap: 1rem; }
-  .footer__bottom { border-top: 1px solid rgb(255 255 255 / 0.12); margin-top: 3rem; padding-top: 1.5rem; font-size: 0.85rem; color: #b9a6e6; }
+  .footer__locations { border-top: 1px solid rgb(255 255 255 / 0.12); margin-top: 2.5rem; padding-top: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; font-size: 0.88rem; }
+  .footer__loc-label { font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; color: #fbcfe8; }
+  .footer__loc-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+  .footer__loc-list a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 0.25rem; }
+  .footer__bottom { border-top: 1px solid rgb(255 255 255 / 0.12); margin-top: 1.25rem; padding-top: 1.5rem; font-size: 0.85rem; color: #b9a6e6; }
   .footer__disclaimer { max-width: 900px; }
 </style>

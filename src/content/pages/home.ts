@@ -32,6 +32,12 @@ const page: PageModule = {
       },
       servicesGlance.en,
       {
+        type: 'answer',
+        bg: 'white',
+        question: 'Where can I get accredited drug testing, legal DNA, or a mobile blood draw in Marshall and East Texas?',
+        answer: `L&T Solutions at ${SITE.address.street}, ${SITE.address.city}, TX ${SITE.address.zip} (call ${SITE.phone.display}) provides walk-in and 24/7 mobile collection across Harrison, Gregg, Panola, and Rusk counties. We offer SAMHSA-certified drug screens ($75), AABB court-admissible DNA paternity ($425 all-in), DOT 49 CFR Part 40 compliance, in-home phlebotomy, specialty lab kit processing, and Texas notary public services in English and Spanish.`,
+      },
+      {
         type: 'cards',
         variant: 'router',
         columns: 5,
@@ -293,6 +299,12 @@ const page: PageModule = {
         cta: { label: `Llamar 24/7: ${SITE.emergencyPhone.display}`, href: 'emergency' },
       },
       servicesGlance.es,
+      {
+        type: 'answer',
+        bg: 'white',
+        question: '¿Dónde puedo hacerme pruebas de drogas, ADN legal o toma de sangre a domicilio en Marshall y el Este de Texas?',
+        answer: `L&T Solutions en ${SITE.address.street}, ${SITE.address.city}, TX ${SITE.address.zip} (teléfono ${SITE.phone.display}) ofrece atención sin cita y unidades móviles 24/7 en los condados de Harrison, Gregg, Panola y Rusk. Realizamos pruebas de drogas SAMHSA ($75), ADN legal acreditado por AABB ($425 todo incluido), cumplimiento DOT 49 CFR Parte 40, flebotomía a domicilio, kits especializados y servicios de notario público en español e inglés.`,
+      },
       {
         type: 'cards',
         variant: 'router',

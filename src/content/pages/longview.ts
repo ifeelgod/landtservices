@@ -6,6 +6,12 @@ const page: PageModule = {
     title: 'Mobile Drug Testing & Phlebotomy in Longview, TX | L&T Solutions',
     description: '24/7 mobile drug testing, legal DNA paternity testing, DOT compliance, and in-home blood draws for residents and businesses in Longview, TX.',
     schemaType: 'CollectionPage',
+    service: {
+      name: 'Mobile Drug Testing, DNA & Phlebotomy in Longview, TX',
+      serviceType: 'Mobile Specimen Collection & Phlebotomy',
+      description: '24/7 mobile drug testing, AABB legal court DNA, DOT compliance, and in-home blood draws in Longview, TX and Gregg County.',
+      areaServed: 'Longview, TX and Gregg County',
+    },
     blocks: [
       {
         type: 'hero',
@@ -121,6 +127,12 @@ const page: PageModule = {
     title: 'Pruebas Móviles de Drogas y Toma de Sangre en Longview, TX | L&T Solutions',
     description: 'Pruebas móviles de drogas 24/7, ADN legal de paternidad, cumplimiento DOT y toma de sangre a domicilio en Longview, TX.',
     schemaType: 'CollectionPage',
+    service: {
+      name: 'Pruebas Móviles de Drogas, ADN y Flebotomía en Longview, TX',
+      serviceType: 'Recolección Móvil de Muestras y Flebotomía',
+      description: 'Pruebas móviles de drogas 24/7, ADN legal AABB, cumplimiento DOT y toma de sangre a domicilio en Longview, TX y el condado de Gregg.',
+      areaServed: 'Longview, TX and Gregg County',
+    },
     blocks: [
       {
         type: 'hero',

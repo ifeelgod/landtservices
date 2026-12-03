@@ -1,6 +1,6 @@
 ---
 import type { Block } from '../../content/types';
-import type { Lang } from '../../i18n/routes';
+import { path, type Lang } from '../../i18n/routes';
 import { SITE } from '../../config/site';
 import { telHref } from '../../lib/links';
 import Section from './Section.astro';
@@ -22,6 +22,11 @@ const es = lang === 'es';
         <li class="card city">
           <h3><Icon name="map" size={20} /> {c.name}</h3>
           <p set:html={c.text} />
+          {c.href && (
+            <a class="card__link" href={path(c.href, lang)}>
+              {es ? 'Ver servicios locales' : 'View local services'}<span class="sr-only">: {c.name}</span> <span aria-hidden="true">→</span>
+            </a>
+          )}
         </li>
       ))}
     </ul>
@@ -38,6 +43,8 @@ const es = lang === 'es';
 </Section>
 
 <style>
+  .city { display: flex; flex-direction: column; }
+  .city :global(.card__link) { margin-top: auto; }
   .city h3 { display: flex; align-items: center; gap: 0.4rem; color: var(--purple-800); }
   .city h3 :global(svg) { color: var(--pink-600); }
   .cities { list-style: none; padding: 0; margin: 0; }

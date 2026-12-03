@@ -1,5 +1,5 @@
 import { SITE, hasValue } from '../config/site';
-import type { Lang } from '../i18n/routes';
+import { ROUTES, routeKeyOf, type Lang } from '../i18n/routes';
 import type { PageContent } from '../content/types';
 import { absUrl } from './links';
 
@@ -36,6 +36,18 @@ export function organizationNode() {
       closes: h.closes,
     })),
     knowsLanguage: ['en', 'es'],
+    knowsAbout: [
+      'DOT 49 CFR Part 40 Drug & Alcohol Testing',
+      'SAMHSA-Certified Workplace Drug Screening',
+      'AABB Chain-of-Custody Legal DNA Paternity Testing',
+      'USCIS Immigration DNA Testing',
+      'CLIA-Compliant Specimen Collection',
+      'Mobile Phlebotomy & Specialty Lab Kit Blood Draws',
+      'Medical Review Officer (MRO) Verification',
+      'FMCSA Drug & Alcohol Clearinghouse',
+      'Electronic Chain of Custody (eCCF)',
+      'Texas Notary Public & Mobile Document Signing',
+    ],
     areaServed: [
       { '@type': 'AdministrativeArea', name: `${SITE.county}, TX` },
       ...SITE.serviceArea.map((c) => ({ '@type': 'City', name: c.includes(',') ? c : `${c}, TX` })),
@@ -93,7 +105,7 @@ export function pageGraph(page: PageContent, lang: Lang, pathname: string) {
       serviceType: s.serviceType,
       description: s.description,
       provider: { '@id': ORG_ID },
-      areaServed: { '@type': 'AdministrativeArea', name: 'East Texas' },
+      areaServed: { '@type': 'AdministrativeArea', name: s.areaServed ?? 'East Texas' },
       inLanguage: lang,
       ...(offers && offers.length ? { offers } : {}),
     });
@@ -124,6 +136,30 @@ export function pageGraph(page: PageContent, lang: Lang, pathname: string) {
       });
       break;
     }
+  }
+
+  const key = routeKeyOf(pathname);
+  if (key && key !== 'home') {
+    const isLoc = ['marshall', 'longview', 'carthage', 'kilgore', 'hallsville'].includes(key);
+    const items: Record<string, unknown>[] = [
+      { '@type': 'ListItem', position: 1, name: lang === 'es' ? 'Inicio' : 'Home', item: absUrl(ROUTES.home[lang]) },
+    ];
+    if (isLoc) {
+      items.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: lang === 'es' ? 'Área de Servicio' : 'Service Area',
+        item: absUrl(ROUTES.area[lang]),
+      });
+      items.push({ '@type': 'ListItem', position: 3, name: page.title.replace(/\s*\|.*$/, ''), item: url });
+    } else {
+      items.push({ '@type': 'ListItem', position: 2, name: page.title.replace(/\s*\|.*$/, ''), item: url });
+    }
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: items,
+    });
   }
 
   return { '@context': 'https://schema.org', '@graph': graph };

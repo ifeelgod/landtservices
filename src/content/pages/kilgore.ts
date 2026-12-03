@@ -6,6 +6,12 @@ const page: PageModule = {
     title: 'Mobile Drug Testing & Phlebotomy in Kilgore, TX | L&T Solutions',
     description: '24/7 mobile drug testing, DOT fleet compliance, legal DNA paternity, and home blood draws in Kilgore, TX (Gregg/Rusk County).',
     schemaType: 'CollectionPage',
+    service: {
+      name: 'Mobile Drug Testing, DNA & Phlebotomy in Kilgore, TX',
+      serviceType: 'Mobile Specimen Collection & Phlebotomy',
+      description: '24/7 mobile drug testing, DOT fleet compliance, AABB legal DNA paternity, and in-home blood draws in Kilgore, TX (Gregg and Rusk counties).',
+      areaServed: 'Kilgore, TX, Gregg County and Rusk County',
+    },
     blocks: [
       {
         type: 'hero',
@@ -23,6 +29,19 @@ const page: PageModule = {
         bg: 'lavender',
         question: 'Does L&T Solutions offer mobile testing in Kilgore, TX?',
         answer: 'Yes. L&T Solutions dispatches mobile collection units directly to Kilgore, TX. We provide 5/10/12-panel drug screens, 90-day hair follicle testing, DOT physical coordination, AABB legal court DNA, and in-home blood draws for local residents.',
+      },
+      {
+        type: 'cards',
+        columns: 4,
+        eyebrow: 'Kilgore Services',
+        title: 'Testing & Collection Services in Kilgore, TX',
+        intro: 'On-site collections for Gregg and Rusk County fleets, job sites, and homes.',
+        cards: [
+          { title: 'Workplace Drug Screens', text: '5, 10, and 12-panel urine, rapid oral fluid, and 90-day hair follicle testing.', href: 'drug', icon: 'flask' },
+          { title: 'DOT Fleet & US-259 Dispatch', text: 'Random pool consortium, FMCSA Clearinghouse, and 24/7 post-accident testing.', href: 'dot', icon: 'truck' },
+          { title: 'Legal Court DNA Paternity', text: 'AABB chain-of-custody DNA ($425 all-in) for Gregg and Rusk County courts.', href: 'dna', icon: 'scale' },
+          { title: 'In-Home Blood Draws', text: 'Gentle mobile phlebotomy for seniors and homebound patients in Kilgore.', href: 'blood', icon: 'home' },
+        ],
       },
       {
         type: 'tool',
@@ -58,6 +77,25 @@ const page: PageModule = {
         imageAlt: 'Certified Hispanic phlebotomist smiling and gently performing an in-home blood draw for an elderly lady in her armchair',
       },
       {
+        type: 'faq',
+        bg: 'white',
+        title: 'Kilgore Mobile Testing FAQ',
+        items: [
+          {
+            q: 'Do you test commercial fleets and energy crews on site in Kilgore?',
+            a: 'Yes. Our mobile units dispatch to Kilgore yards and industrial parks along I-20 and US-259 for DOT, non-DOT, and post-accident drug and alcohol screening.',
+          },
+          {
+            q: 'Can you collect legal DNA for Gregg or Rusk County family court?',
+            a: 'Yes. Our AABB-trained collectors complete photo ID verification and witnessed cheek swabs in Kilgore, with court-admissible results in 2 to 3 business days.',
+          },
+          {
+            q: 'How are in-home blood draws delivered from Kilgore?',
+            a: 'Your specimens are kept in temperature-controlled medical coolers and delivered directly to Quest Diagnostics, Labcorp, or your ordering hospital lab.',
+          },
+        ],
+      },
+      {
         type: 'cta',
         title: 'Need On-Site Specimen Collection in Kilgore, TX?',
         text: `Call ${SITE.phone.display} to schedule your mobile phlebotomist or workplace collection in Kilgore today.`,
@@ -70,6 +108,12 @@ const page: PageModule = {
     title: 'Pruebas Móviles de Drogas y Flebotomía en Kilgore, TX | L&T Solutions',
     description: 'Pruebas móviles de drogas 24/7, cumplimiento de flotas DOT, ADN legal y toma de sangre a domicilio en Kilgore, TX.',
     schemaType: 'CollectionPage',
+    service: {
+      name: 'Pruebas Móviles de Drogas, ADN y Flebotomía en Kilgore, TX',
+      serviceType: 'Recolección Móvil de Muestras y Flebotomía',
+      description: 'Pruebas móviles de drogas 24/7, cumplimiento DOT, ADN legal AABB y toma de sangre a domicilio en Kilgore, TX (condados de Gregg y Rusk).',
+      areaServed: 'Kilgore, TX, Gregg County and Rusk County',
+    },
     blocks: [
       {
         type: 'hero',
@@ -87,6 +131,19 @@ const page: PageModule = {
         bg: 'lavender',
         question: '¿Ofrecen pruebas móviles de drogas y toma de sangre en Kilgore, TX?',
         answer: 'Sí. L&T Solutions envía unidades móviles directamente a Kilgore, TX. Ofrecemos exámenes de drogas de 5, 10 y 12 paneles, folículo capilar de 90 días, ADN legal AABB y tomas de sangre a domicilio.',
+      },
+      {
+        type: 'cards',
+        columns: 4,
+        eyebrow: 'Servicios en Kilgore',
+        title: 'Servicios de Pruebas y Flebotomía en Kilgore, TX',
+        intro: 'Atención en sitio para flotas, parques industriales y hogares en Gregg y Rusk.',
+        cards: [
+          { title: 'Pruebas de Drogas Laborales', text: 'Exámenes de 5, 10 y 12 paneles en orina, saliva y folículo capilar de 90 días.', href: 'drug', icon: 'flask' },
+          { title: 'Flotas DOT sobre I-20 y US-259', text: 'Consorcio aleatorio, FMCSA Clearinghouse y respuesta post-accidente 24/7.', href: 'dot', icon: 'truck' },
+          { title: 'ADN Legal para Corte', text: 'Pruebas AABB ($425 todo incluido) válidas en cortes de Gregg y Rusk.', href: 'dna', icon: 'scale' },
+          { title: 'Toma de Sangre a Domicilio', text: 'Flebotomía suave en casa para adultos mayores y pacientes en Kilgore.', href: 'blood', icon: 'home' },
+        ],
       },
       {
         type: 'tool',
@@ -120,6 +177,25 @@ const page: PageModule = {
         ],
         image: 'seniorBloodDraw',
         imageAlt: 'Flebotomista hispana certificada realizando con amabilidad una extracción de sangre a domicilio a una señora mayor en su sillón',
+      },
+      {
+        type: 'faq',
+        bg: 'white',
+        title: 'Preguntas Frecuentes en Kilgore, TX',
+        items: [
+          {
+            q: '¿Acuden a patios de camiones y empresas industriales en Kilgore?',
+            a: 'Sí. Nuestras unidades móviles cubren la I-20 y la US-259 en Kilgore para pruebas DOT, no DOT y emergencias post-accidente las 24 horas.',
+          },
+          {
+            q: '¿Pueden tomar pruebas de ADN legal para las cortes de Gregg o Rusk?',
+            a: 'Sí. Realizamos verificación de identidad y toma presencial bajo protocolo AABB en Kilgore con resultados en 2 a 3 días hábiles.',
+          },
+          {
+            q: '¿Cómo entregan las muestras de sangre tomadas a domicilio en Kilgore?',
+            a: 'Las muestras viajan en hieleras médicas con control de temperatura directamente a Quest Diagnostics, Labcorp o su laboratorio hospitalario.',
+          },
+        ],
       },
       {
         type: 'cta',

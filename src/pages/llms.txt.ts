@@ -22,16 +22,28 @@ export const GET: APIRoute = () => {
 - Service area: ${SITE.serviceArea.join(', ')}
 
 ## Core Services
-${(['pricing', 'drug', 'dna', 'dot', 'mobile', 'notary'] as RouteKey[]).map((k) => line(k)).join('\n')}
+${(['pricing', 'drug', 'dna', 'dot', 'mobile', 'notary', 'corporate'] as RouteKey[]).map((k) => line(k)).join('\n')}
 
 ## Lab & Blood Draw Services
 ${(['blood', 'kits', 'gender'] as RouteKey[]).map((k) => line(k)).join('\n')}
 
-## Servicios en Español
-${(['home', 'pricing', 'drug', 'dna', 'mobile', 'blood'] as RouteKey[]).map((k) => line(k, 'es')).join('\n')}
+## East Texas Location Authority Hubs
+${(['marshall', 'longview', 'carthage', 'kilgore', 'hallsville', 'area'] as RouteKey[]).map((k) => line(k)).join('\n')}
 
-## Operational & Regulatory Standards
-${(['compliance', 'about', 'area', 'contact'] as RouteKey[]).map((k) => line(k)).join('\n')}
+## Servicios en Español
+${(['home', 'pricing', 'drug', 'dna', 'dot', 'mobile', 'notary', 'blood', 'marshall', 'longview', 'carthage', 'kilgore', 'hallsville'] as RouteKey[]).map((k) => line(k, 'es')).join('\n')}
+
+## Operational, Regulatory & Legal Standards
+${(['compliance', 'about', 'contact', 'privacy'] as RouteKey[]).map((k) => line(k)).join('\n')}
+
+## Verified Key Facts & Official Pricing (USD)
+- Clinic Hours: Monday–Friday, 8:00 AM – 5:00 PM CT (walk-ins welcome); Mobile Dispatch: 24/7
+- DOT & Non-DOT Drug Screen: $75 | Rapid Drug Screen: $75 | Post-Accident: $85
+- Alcohol Initial Screen: $85 | Confirmation: $105 | 90-Day Hair Follicle: $125 | Nail Drug Test: $150
+- Legal Court DNA Paternity (AABB): $425 (+$95 add'l person) | Peace-of-Mind DNA: $325 (+$95 add'l)
+- USCIS Immigration DNA: $1,000 | Non-Invasive Prenatal Paternity (NIPP): $1,200
+- In-Clinic Notary Public: $10/seal | Mobile Notary Base Dispatch: $45 + mileage
+- Ink-Roll Fingerprinting (2 Cards): $50 | Form I-9 Verification: $75 | Background Checks: $75
 
 ## Optional
 - [Full site content in Markdown](${absUrl('/llms-full.txt')})

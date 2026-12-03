@@ -11,6 +11,12 @@ const page: PageModule = {
       name: 'DOT Compliance & Workforce Screening',
       serviceType: 'Workplace & DOT Screening',
       description: 'Complete DOT and non-DOT workplace drug and alcohol program administration, random pool consortium, FMCSA Clearinghouse management, and 24/7 mobile emergency dispatch for Texas employers.',
+      offers: [
+        { name: 'DOT & Non-DOT Urine Drug Test', price: SITE.prices.drugDotNonDot },
+        { name: '24/7 Post-Accident Mobile Collection', price: SITE.prices.drugPostAccident },
+        { name: 'DOT Alcohol Breathalyzer (Initial)', price: SITE.prices.alcoholInitial },
+        { name: 'Alcohol Confirmation Test', price: SITE.prices.alcoholConfirmation },
+      ],
     },
     blocks: [
       {
@@ -44,8 +50,9 @@ const page: PageModule = {
             icon: 'truck',
           },
           {
-            title: 'FMCSA Clearinghouse Administration',
-            text: 'Driver query execution (pre-employment & annual), violation reporting, and return-to-duty tracking to keep your fleet audit-ready.',
+            title: 'FMCSA Clearinghouse & eCCF Portal',
+            text: 'Driver query execution (pre-employment & annual), FormFox/eScreen eCCF barcodes, and return-to-duty tracking to keep your fleet audit-ready.',
+            href: 'corporate',
             icon: 'shield',
           },
           {

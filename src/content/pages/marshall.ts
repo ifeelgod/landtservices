@@ -3,9 +3,15 @@ import { SITE, fullAddress } from '../../config/site';
 
 const page: PageModule = {
   en: {
-    title: 'Drug Testing, DNA & Phlebotomy Clinic in Marshall, TX',
-    description: 'Walk-in drug testing clinic, AABB legal court DNA, DOT compliance, and mobile phlebotomy headquarters in Marshall, TX (Harrison County).',
+    title: 'Drug Testing, DNA & Phlebotomy Clinic in Marshall, TX | L&T Solutions',
+    description: 'Walk-in drug testing clinic, AABB legal court DNA, DOT compliance, notary public, and mobile phlebotomy headquarters in Marshall, TX (Harrison County).',
     schemaType: 'CollectionPage',
+    service: {
+      name: 'Drug Testing, Legal DNA, Phlebotomy & Notary Clinic in Marshall, TX',
+      serviceType: 'Clinical Specimen Collection & Notary Services',
+      description: 'Walk-in SAMHSA drug screening, AABB court-admissible DNA paternity, DOT compliance, mobile phlebotomy, and Texas notary services in Marshall, TX.',
+      areaServed: 'Marshall, TX and Harrison County',
+    },
     blocks: [
       {
         type: 'hero',
@@ -94,16 +100,24 @@ const page: PageModule = {
       },
       {
         type: 'faq',
-        bg: 'lavender',
+        bg: 'white',
         title: 'Marshall Clinic Frequently Asked Questions',
         items: [
           {
             q: 'What are your Marshall clinic hours?',
-            a: 'Our Marshall clinic is open Monday through Friday from 8:00 AM to 5:00 PM for walk-ins and appointments. Mobile dispatch operates 24/7.',
+            a: 'Our Marshall clinic at 203 A W. Pinecrest Dr. is open Monday through Friday from 8:00 AM to 5:00 PM CT for walk-ins and appointments. Mobile dispatch operates 24/7.',
           },
           {
             q: 'Do I need an appointment for a drug screen in Marshall?',
-            a: 'No appointment needed! Walk-ins are welcome during clinic business hours. Appointments are recommended for legal DNA collections.',
+            a: 'No appointment is needed for standard drug and alcohol screens—walk-ins are welcome during clinic hours. Appointments are recommended for legal DNA collections and mobile home visits.',
+          },
+          {
+            q: 'Do you accept FormFox and eScreen eCCF barcodes in Marshall?',
+            a: 'Yes. Commercial drivers and pre-employment donors can walk in with FormFox, eScreen, or paper Chain of Custody forms for fast 5–10 minute collection.',
+          },
+          {
+            q: 'Can I get documents notarized at your Marshall office?',
+            a: 'Yes. Our commissioned Texas notaries offer walk-in notarization ($10 per seal) during clinic hours and 24/7 mobile notary dispatch across Harrison County.',
           },
         ],
       },
@@ -117,9 +131,15 @@ const page: PageModule = {
     ],
   },
   es: {
-    title: 'Clínica de Pruebas de Drogas, ADN y Flebotomía en Marshall, TX',
-    description: 'Clínica de pruebas de drogas sin cita, ADN legal AABB, cumplimiento DOT y flebotomía en Marshall, TX (condado de Harrison).',
+    title: 'Clínica de Pruebas de Drogas, ADN y Flebotomía en Marshall, TX | L&T Solutions',
+    description: 'Clínica de pruebas de drogas sin cita, ADN legal AABB, cumplimiento DOT, notario público y flebotomía en Marshall, TX (condado de Harrison).',
     schemaType: 'CollectionPage',
+    service: {
+      name: 'Clínica de Pruebas de Drogas, ADN Legal, Flebotomía y Notario en Marshall, TX',
+      serviceType: 'Recolección Clínica de Muestras y Servicios Notariales',
+      description: 'Pruebas de drogas SAMHSA sin cita, ADN legal AABB para corte, cumplimiento DOT, flebotomía y notario público en Marshall, TX.',
+      areaServed: 'Marshall, TX and Harrison County',
+    },
     blocks: [
       {
         type: 'hero',
@@ -208,16 +228,24 @@ const page: PageModule = {
       },
       {
         type: 'faq',
-        bg: 'lavender',
+        bg: 'white',
         title: 'Preguntas Frecuentes de la Clínica en Marshall',
         items: [
           {
             q: '¿Cuál es el horario de la clínica en Marshall?',
-            a: 'Nuestra clínica en Marshall atiende de lunes a viernes de 8:00 AM a 5:00 PM sin cita. El servicio móvil opera 24/7.',
+            a: 'Nuestra clínica en 203 A W. Pinecrest Dr., Marshall, TX atiende de lunes a viernes de 8:00 AM a 5:00 PM CT sin cita. El servicio móvil opera 24/7.',
           },
           {
             q: '¿Necesito cita para un examen de drogas en Marshall?',
-            a: '¡No requiere cita! Puede llegar directamente en horario regular. Recomendamos agendar cita para pruebas de ADN legal.',
+            a: 'No requiere cita para pruebas de drogas o alcohol; puede llegar directamente en horario regular. Recomendamos agendar cita para pruebas de ADN legal y visitas a domicilio.',
+          },
+          {
+            q: '¿Aceptan códigos de barras electrónicos FormFox y eScreen (eCCF)?',
+            a: 'Sí. Choferes comerciales y candidatos laborales pueden presentarse sin cita con su código FormFox, eScreen o formulario físico para atención en 5 a 10 minutos.',
+          },
+          {
+            q: '¿Ofrecen servicios de notario público en su oficina de Marshall?',
+            a: 'Sí. Contamos con notarios comisionados en Texas para certificación de documentos en clínica ($10 por sello) y servicio móvil 24/7 en el condado de Harrison.',
           },
         ],
       },

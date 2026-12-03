@@ -60,7 +60,7 @@ export type Block =
   | { type: 'split'; eyebrow?: string; title: string; text?: string; items?: string[]; image: ImgKey; imageAlt: string; reverse?: boolean; cta?: Cta; bg?: Bg }
   | { type: 'prose'; title?: string; paragraphs: string[]; bg?: Bg }
   | { type: 'testimonials'; title: string; note?: string; items: { quote: string; name: string }[]; bg?: Bg }
-  | { type: 'area'; title: string; intro?: string; cities?: { name: string; text: string }[]; bg?: Bg }
+  | { type: 'area'; title: string; intro?: string; cities?: { name: string; text: string; href?: RouteKey }[]; bg?: Bg }
   | { type: 'map'; title?: string; intro?: string; bg?: Bg }
   | { type: 'form'; variant: 'appointment' | 'dispatch'; id?: string; title?: string; intro?: string; preset?: FormService; aside?: boolean; bg?: Bg }
   | { type: 'tool'; tool: 'panel' | 'mileage' | 'uploader'; bg?: Bg }
@@ -75,7 +75,7 @@ export type PageContent = {
   description: string;
   schemaType?: 'MedicalWebPage' | 'AboutPage' | 'ContactPage' | 'WebPage' | 'CollectionPage';
   /** Emits a schema.org Service node linked to the organization */
-  service?: { name: string; serviceType: string; description: string; offers?: { name: string; price: number | null }[] };
+  service?: { name: string; serviceType: string; description: string; areaServed?: string; offers?: { name: string; price: number | null }[] };
   blocks: Block[];
 };
 

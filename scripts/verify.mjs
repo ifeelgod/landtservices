@@ -26,6 +26,17 @@ checkFileExists('robots.txt');
 checkFileExists('llms.txt');
 checkFileExists('llms-full.txt');
 checkFileExists('sitemap-index.xml');
+checkFileExists('og-image.png');
+
+if (fs.existsSync(path.join(DIST, 'llms.txt'))) {
+  const llms = fs.readFileSync(path.join(DIST, 'llms.txt'), 'utf-8');
+  for (const loc of ['/locations/marshall/', '/locations/longview/', '/locations/carthage/', '/locations/kilgore/', '/locations/hallsville/', '/corporate/']) {
+    if (!llms.includes(loc)) {
+      console.error(`❌ llms.txt missing authority route: ${loc}`);
+      errors++;
+    }
+  }
+}
 
 // 2. Expected HTML routes (21 pairs EN + ES = 42 pages + 404 = 43 pages)
 const expectedRoutes = [
@@ -77,6 +88,9 @@ const expectedRoutes = [
 console.log(`🔍 Checking all ${expectedRoutes.length} production HTML pages...`);
 
 const pageContents = new Map();
+const seenTitles = new Map();
+const seenDescs = new Map();
+const inboundLinks = new Set();
 
 for (const r of expectedRoutes) {
   if (checkFileExists(r)) {
@@ -100,8 +114,25 @@ for (const r of expectedRoutes) {
       errors++;
     }
 
-    // 3. Non-404 validations: Canonical, robots, JSON-LD, hreflang
+    // 3. Non-404 validations: Canonical, robots, JSON-LD, hreflang, unique title/description
     if (!r.includes('404')) {
+      const tMatch = content.match(/<title>([^<]+)<\/title>/i);
+      const dMatch = content.match(/<meta name="description" content="([^"]+)"/i);
+      if (tMatch) {
+        const title = tMatch[1].trim();
+        if (seenTitles.has(title)) {
+          console.error(`❌ Duplicate <title> on ${r} and ${seenTitles.get(title)}: "${title}"`);
+          errors++;
+        } else seenTitles.set(title, r);
+      }
+      if (dMatch) {
+        const desc = dMatch[1].trim();
+        if (seenDescs.has(desc)) {
+          console.error(`❌ Duplicate meta description on ${r} and ${seenDescs.get(desc)}`);
+          errors++;
+        } else seenDescs.set(desc, r);
+      }
+
       // Must not have noindex when isDraft is false
       if (content.includes('<meta name="robots" content="noindex')) {
         console.error(`❌ ${r} unexpectedly contains robots noindex in production.`);
@@ -114,10 +145,24 @@ for (const r of expectedRoutes) {
         errors++;
       }
 
-      // JSON-LD schema
-      if (!content.includes('application/ld+json')) {
+      // JSON-LD schema parsing & BreadcrumbList check
+      const ldMatch = content.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+      if (!ldMatch) {
         console.error(`❌ ${r} is missing JSON-LD schema.`);
         errors++;
+      } else {
+        try {
+          const parsed = JSON.parse(ldMatch[1]);
+          const graph = parsed['@graph'] || [];
+          const isHome = r === 'index.html' || r === 'es/index.html';
+          if (!isHome && !graph.some((n) => n['@type'] === 'BreadcrumbList')) {
+            console.error(`❌ ${r} is missing BreadcrumbList JSON-LD node.`);
+            errors++;
+          }
+        } catch (e) {
+          console.error(`❌ ${r} has invalid JSON-LD: ${e.message}`);
+          errors++;
+        }
       }
 
       // hreflang tags
@@ -174,6 +219,9 @@ for (const [route, html] of pageContents.entries()) {
     if (!fs.existsSync(candidate1) && !fs.existsSync(candidate2) && !fs.existsSync(candidate3)) {
       console.error(`❌ Broken internal link in ${route}: href="${rawHref}"`);
       errors++;
+    } else {
+      const resolvedRoute = norm === '' ? 'index.html' : (norm.endsWith('/') ? `${norm}index.html` : `${norm}/index.html`);
+      if (resolvedRoute !== route) inboundLinks.add(resolvedRoute);
     }
   }
 
@@ -200,6 +248,14 @@ for (const [route, html] of pageContents.entries()) {
 }
 
 console.log(`📊 Scanned ${linkCount} links and ${imageCount} images across all pages.`);
+
+// 3b. Check for orphan pages (every non-404 route must have >= 1 inbound link)
+for (const r of expectedRoutes) {
+  if (!r.includes('404') && !inboundLinks.has(r)) {
+    console.error(`❌ Orphan page detected (0 inbound internal links): ${r}`);
+    errors++;
+  }
+}
 
 // 4. Cross-language bidirectional toggle audit
 console.log('🔍 Checking cross-language toggle bidirectional integrity...');
